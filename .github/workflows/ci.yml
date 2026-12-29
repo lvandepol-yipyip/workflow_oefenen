@@ -50,3 +50,29 @@ jobs:
       - name: build-info.json toevoegen aan samenvatting
         run:
           cat dist/build-info.json >> $GITHUB_STEP_SUMMARY
+
+  melding:
+    needs: [test, build, controle]
+    runs-on: ubuntu-latest
+    if: failure()
+
+    steps:
+      - name: Melden
+        run: echo "::error::CI is mislukt, kijk welke job rood is"
+
+
+
+
+
+
+
+#Opdracht 8: als het misgaat
+#  1.
+#  Voeg aan ci.yml een job melding toe die alleen draait als een andere job faalt. Een echo is genoeg.
+#  2.
+#  Open een pull request. De job melding hoort nu overgeslagen te worden.
+#  3.
+#  Maak een test stuk en push opnieuw. Wat gebeurt er met build, en wat met melding?
+#  4.
+#  Herstel de test en merge.
+#Hint: gebruik if: failure(). Welke jobs moeten er in needs staan?
