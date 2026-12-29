@@ -31,3 +31,22 @@ jobs:
         with:
           name: dist
           path: dist/
+
+  controle:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Artifact ophalen
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - name: Artifact controleren
+        run: |
+          test -f dist/prijs.js
+          test -f dist/build-info.json
+
+      - name: build-info.json toevoegen aan samenvatting
+        run:
+          cat dist/build-info.json >> $GITHUB_STEP_SUMMARY
