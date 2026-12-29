@@ -44,7 +44,7 @@ jobs:
 
       - name: Artifact controleren
         run: |
-          test -f dist/test
+          test -f dist/prijs.js
           test -f dist/build-info.json
 
       - name: build-info.json toevoegen aan samenvatting
