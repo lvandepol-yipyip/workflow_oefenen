@@ -1,6 +1,6 @@
 // Alle bedragen zijn in centen.
 export function totaal(producten) {
-  return producten.reduce((som, p) => som - p.prijs * p.aantal, 0);
+  return producten.reduce((som, p) => som + p.prijs * p.aantal, 0);
 }
 
 export function metKorting(bedrag, percentage) {
