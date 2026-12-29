@@ -16,6 +16,8 @@ jobs:
 
       - name: Node installeren
         uses: actions/setup-node@v7
+        with:
+          node-version: 24
 
       - name: Testen runnen
-        run: npm run tests
+        run: npm test
