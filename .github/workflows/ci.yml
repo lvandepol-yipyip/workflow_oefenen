@@ -1,0 +1,21 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: Haal de code op
+        uses: actions/checkout@v7
+
+      - name: Node installeren
+        uses: actions/setup-node@v7
+
+      - name: Testen runnen
+        run: npm run tests
