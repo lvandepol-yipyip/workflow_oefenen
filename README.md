@@ -72,3 +72,92 @@ De knop verschijnt pas als het bestand op `main` staat.
 ## Opdracht 6: hergebruik
 
 Verplaats de testjob naar een eigen bestand `test.yml` met `on: workflow_call`, en roep dat aan vanuit `ci.yml`. Zo voorkomen grotere projecten dat ze dezelfde stappen steeds kopiëren.
+
+## Opdracht 7: bestanden doorgeven
+
+In opdracht 4 downloadde je `dist/` zelf. Nu laat je een andere job dat doen. Voeg aan `ci.yml` een job `controle` toe die:
+
+- start na `build`
+- de artifact ophaalt met `actions/download-artifact@v8`
+- faalt als `dist/prijs.js` of `dist/build-info.json` ontbreekt
+- de inhoud van `build-info.json` op de pagina van de run zet
+
+Hint: `test -f bestand` faalt als een bestand niet bestaat. Tekst die je toevoegt aan het bestand `$GITHUB_STEP_SUMMARY` verschijnt als samenvatting bij de run.
+
+Heeft deze job een checkout nodig?
+
+## Opdracht 8: als het misgaat
+
+1. Voeg aan `ci.yml` een job `melding` toe die alleen draait als een andere job faalt. Een `echo` is genoeg.
+2. Open een pull request. De job `melding` hoort nu overgeslagen te worden.
+3. Maak een test stuk en push opnieuw. Wat gebeurt er met `build`, en wat met `melding`?
+4. Herstel de test en merge.
+
+Hint: gebruik `if: failure()`. Welke jobs moeten er in `needs` staan?
+
+## Opdracht 9: oude runs stoppen
+
+Push je twee keer snel achter elkaar, dan is de eerste run meestal zonde van de tijd.
+
+1. Zet tijdelijk een stap met `run: sleep 60` in `build`.
+2. Push twee keer achter elkaar naar een pull request. Hoeveel runs draaien er?
+3. Voeg `concurrency` toe aan `ci.yml`, zodat een nieuwe push de oude run afbreekt. Runs van andere branches moeten blijven draaien.
+4. Probeer stap 2 opnieuw en haal daarna de `sleep` weg.
+
+Extra: zorg dat runs op `main` nooit worden afgebroken.
+
+## Opdracht 10: goedkeuring voor productie
+
+1. Maak onder **Settings > Environments** de omgevingen `staging` en `productie`.
+2. Geef elke omgeving een eigen secret `DEPLOY_TOKEN`, met waarden van verschillende lengte. Verwijder daarna het repository secret.
+3. Zet bij `productie` **Required reviewers** aan en kies jezelf. Laat **Prevent self-review** uit.
+4. Koppel de job in `deploy.yml` aan de gekozen omgeving en print de lengte van het token.
+5. Laat `deploy.yml` eerst de tests draaien. Dat kan met `test.yml` in een paar regels.
+
+Deploy naar allebei. Wat is het verschil?
+
+Hint: in bash is `${#NAAM}` de lengte van een variabele.
+
+## Opdracht 11: een reactie op je pull request
+
+Laat `ci.yml` onder je pull request zetten of de tests en de build geslaagd zijn:
+
+- alleen bij een pull request, niet bij een push naar `main`
+- ook als de tests falen
+- een nieuwe push past de bestaande reactie aan, in plaats van er een bij te zetten
+
+Hints:
+
+- `gh` staat al op de machine, maar heeft de variabele `GH_TOKEN` nodig. Gebruik daarvoor `${{ github.token }}`.
+- Dat token mag standaard niet reageren. Kijk naar `permissions`, en geef alleen deze job extra rechten.
+- `${{ needs.test.result }}` vertelt hoe de job `test` afliep.
+
+## Opdracht 12: een release
+
+Maak `release.yml`, die start als je een tag pusht die met `v` begint:
+
+- draai eerst de tests
+- bouw daarna `dist/` en maak er een zip van
+- maak een GitHub Release met die zip erbij, met `gh release create`
+
+Staat het bestand op `main`? Probeer het dan uit:
+
+```bash
+git switch main
+git pull
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Kijk daarna op je repo onder **Releases**.
+
+## Opdracht 13: op een schema
+
+Maak `nacht.yml`, die elke werkdag vroeg in de ochtend de tests draait:
+
+- gebruik `on: schedule` met een cron-regel. Op [crontab.guru](https://crontab.guru) kun je zien wat je regel betekent
+- voeg ook `workflow_dispatch` toe, zodat je niet tot morgen hoeft te wachten om hem te testen
+
+Een schema werkt pas als het bestand op `main` staat. De tijd is in UTC en een run kan later starten dan gepland. Hoe laat is dat bij jou, in de zomer en in de winter?
+
+Klaar met oefenen? Zet het schema dan uit via **Actions > Nachtelijke test > ... > Disable workflow**.
