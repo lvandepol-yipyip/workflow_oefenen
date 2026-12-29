@@ -1,0 +1,23 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      omgeving:
+        description: Waar naartoe?
+        type: choice
+        options:
+          - staging
+          - productie
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Omgeving tonen
+        run: echo "Deployen naar ${{ inputs.omgeving }}"
+
+      - name: Deployen
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: echo "Token is $DEPLOY_TOKEN"
