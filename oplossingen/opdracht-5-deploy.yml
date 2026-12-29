@@ -1,0 +1,36 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      omgeving:
+        description: Waar wil je naartoe deployen?
+        type: choice
+        options: [staging, productie]
+        default: staging
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run build
+      - name: Nep-deploy
+        # Via env in plaats van direct in het script: zo kan een waarde
+        # nooit als shellcode worden uitgevoerd.
+        env:
+          OMGEVING: ${{ inputs.omgeving }}
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "::error::DEPLOY_TOKEN ontbreekt"
+            exit 1
+          fi
+          echo "Token is: $DEPLOY_TOKEN"
+          echo "Deployen naar $OMGEVING gelukt (niet echt)"

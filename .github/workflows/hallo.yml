@@ -1,0 +1,36 @@
+# De naam die je in het tabblad Actions ziet.
+name: Hallo
+
+# WANNEER draait dit? Bij elke push, en handmatig via een knop.
+on:
+  push:
+  workflow_dispatch:
+
+# Wat mag deze workflow in je repo? Alleen lezen.
+permissions:
+  contents: read
+
+# WAT gebeurt er?
+jobs:
+  groet:
+    # Op welke machine? Je krijgt elke keer een verse, lege Linux-VM.
+    runs-on: ubuntu-latest
+    steps:
+      # "run" voert een shellcommando uit.
+      - name: Zeg hallo
+        run: echo "Hallo vanaf GitHub!"
+
+      # De VM begint leeg: je code staat er nog niet op.
+      - name: Bestanden voor checkout
+        run: ls -la
+
+      # "uses" gebruikt een kant-en-klare action van iemand anders.
+      - name: Haal de code op
+        uses: actions/checkout@v7
+
+      - name: Bestanden na checkout
+        run: ls -la
+
+      # Met ${{ }} lees je informatie over deze run uit.
+      - name: Laat zien waardoor dit startte
+        run: echo "Event ${{ github.event_name }}, commit ${{ github.sha }}"
