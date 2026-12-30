@@ -12,11 +12,12 @@ jobs:
       ./.github/workflows/test.yml
 
   build:
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     needs: [test]
     runs-on: ubuntu-latest
     steps:
-      - run: sleep 60
-
       - name: Haal de code op
         uses: actions/checkout@v7
 
