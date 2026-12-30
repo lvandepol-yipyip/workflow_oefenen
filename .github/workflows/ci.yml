@@ -63,22 +63,44 @@ jobs:
       - name: Melden
         run: echo "::error::CI is mislukt, kijk welke job rood is"
 
+  reactie:
+    needs: [ test, build ]
+    # !cancelled() zorgt dat deze job ook draait als de tests falen.
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    # Alleen deze job mag reageren, de rest houdt alleen leesrechten.
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Reageer op de PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Er is geen checkout, dus gh moet weten om welke repo het gaat.
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          TEST: ${{ needs.test.result }}
+          BUILD: ${{ needs.build.result }}
+        run: |
+          gh pr comment "$PR" --edit-last --create-if-none \
+            --body "Tests: $TEST, build: $BUILD"
 
 
 
 
 
 
-#Opdracht 10: goedkeuring voor productie
-#  1.
-#  Maak onder Settings > Environments de omgevingen staging en productie.
-#  2.
-#  Geef elke omgeving een eigen secret DEPLOY_TOKEN, met waarden van verschillende lengte. Verwijder daarna het repository secret.
-#  3.
-#  Zet bij productie Required reviewers aan en kies jezelf. Laat Prevent self-review uit.
-#  4.
-#  Koppel de job in deploy.yml aan de gekozen omgeving en print de lengte van het token.
-#  5.
-#  Laat deploy.yml eerst de tests draaien. Dat kan met test.yml in een paar regels.
-#  Deploy naar allebei. Wat is het verschil?
-#Hint: in bash is ${#NAAM} de lengte van een variabele.
+#Opdracht 11: een reactie op je pull request
+#Laat ci.yml onder je pull request zetten of de tests en de build geslaagd zijn:
+#  •
+#  alleen bij een pull request, niet bij een push naar main
+#  •
+#  ook als de tests falen
+#  •
+#  een nieuwe push past de bestaande reactie aan, in plaats van er een bij te zetten
+#Hints:
+#  •
+#  gh staat al op de machine, maar heeft de variabele GH_TOKEN nodig. Gebruik daarvoor ${{ github.token }}.
+#  •
+#  Dat token mag standaard niet reageren. Kijk naar permissions, en geef alleen deze job extra rechten.
+#  •
+#  ${{ needs.test.result }} vertelt hoe de job test afliep.
