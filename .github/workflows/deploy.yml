@@ -8,10 +8,11 @@ on:
         type: choice
         options:
           - staging
-          - productie
+          - production
 
 jobs:
   deploy:
+    environment: ${{ inputs.omgeving }}
     runs-on: ubuntu-latest
     steps:
       - name: Omgeving tonen
@@ -20,4 +21,4 @@ jobs:
       - name: Deployen
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-        run: echo "Token is $DEPLOY_TOKEN"
+        run: echo "Token lengte is ${#DEPLOY_TOKEN}"

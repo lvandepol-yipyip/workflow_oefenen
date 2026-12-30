@@ -69,14 +69,16 @@ jobs:
 
 
 
-#Opdracht 9: oude runs stoppen
-#  Push je twee keer snel achter elkaar, dan is de eerste run meestal zonde van de tijd.
+#Opdracht 10: goedkeuring voor productie
 #  1.
-#Zet tijdelijk een stap met run: sleep 60 in build.
+#  Maak onder Settings > Environments de omgevingen staging en productie.
 #  2.
-#  Push twee keer achter elkaar naar een pull request. Hoeveel runs draaien er?
+#  Geef elke omgeving een eigen secret DEPLOY_TOKEN, met waarden van verschillende lengte. Verwijder daarna het repository secret.
 #  3.
-#  Voeg concurrency toe aan ci.yml, zodat een nieuwe push de oude run afbreekt. Runs van andere branches moeten blijven draaien.
+#  Zet bij productie Required reviewers aan en kies jezelf. Laat Prevent self-review uit.
 #  4.
-#  Probeer stap 2 opnieuw en haal daarna de sleep weg.
-#Extra: zorg dat runs op main nooit worden afgebroken.tttt
+#  Koppel de job in deploy.yml aan de gekozen omgeving en print de lengte van het token.
+#  5.
+#  Laat deploy.yml eerst de tests draaien. Dat kan met test.yml in een paar regels.
+#  Deploy naar allebei. Wat is het verschil?
+#Hint: in bash is ${#NAAM} de lengte van een variabele.
