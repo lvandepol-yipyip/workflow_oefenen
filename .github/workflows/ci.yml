@@ -15,6 +15,8 @@ jobs:
     needs: [test]
     runs-on: ubuntu-latest
     steps:
+      - run: sleep 60
+
       - name: Haal de code op
         uses: actions/checkout@v7
 
@@ -66,13 +68,14 @@ jobs:
 
 
 
-#Opdracht 8: als het misgaat
+#Opdracht 9: oude runs stoppen
+#  Push je twee keer snel achter elkaar, dan is de eerste run meestal zonde van de tijd.
 #  1.
-#  Voeg aan ci.yml een job melding toe die alleen draait als een andere job faalt. Een echo is genoeg.
+#Zet tijdelijk een stap met run: sleep 60 in build.
 #  2.
-#  Open een pull request. De job melding hoort nu overgeslagen te worden.
+#  Push twee keer achter elkaar naar een pull request. Hoeveel runs draaien er?
 #  3.
-#  Maak een test stuk en push opnieuw. Wat gebeurt er met build, en wat met melding?
+#  Voeg concurrency toe aan ci.yml, zodat een nieuwe push de oude run afbreekt. Runs van andere branches moeten blijven draaien.
 #  4.
-#  Herstel de test en merge.
-#Hint: gebruik if: failure(). Welke jobs moeten er in needs staan?
+#  Probeer stap 2 opnieuw en haal daarna de sleep weg.
+#Extra: zorg dat runs op main nooit worden afgebroken.
