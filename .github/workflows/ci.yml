@@ -78,4 +78,4 @@ jobs:
 #  Voeg concurrency toe aan ci.yml, zodat een nieuwe push de oude run afbreekt. Runs van andere branches moeten blijven draaien.
 #  4.
 #  Probeer stap 2 opnieuw en haal daarna de sleep weg.
-#Extra: zorg dat runs op main nooit worden afgebroken.
+#Extra: zorg dat runs op main nooit worden afgebroken.tttt
